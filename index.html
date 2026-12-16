@@ -19,6 +19,25 @@
 </head>
 <body>
 
+  <!-- HOLIDAY POP-UP -->
+<div id="holiday-popup" class="popup-overlay" hidden>
+  <div class="popup-box" role="dialog" aria-modal="true" aria-labelledby="popup-title">
+    <button class="popup-close" id="popup-close" aria-label="Close">&times;</button>
+    <h2 id="popup-title">Happy holidays!</h2>
+    <p>We are closed from Christmas Day to New Year's Day, reopening on January 2nd.</p>
+    <p>We will be open on Christmas Eve for pre-orders of bagels and cream cheese only. If you would like to order, use the button below.</p>
+    <a
+      href="https://www.hotplate.com/millysbagels/5ee536c8-2483-4378-8ae7-1df6513e6934"
+      class="hero-btn btn-green"
+      target="_blank"
+      rel="noopener"
+    >
+      Pre-order for Christmas Eve
+    </a>
+    <p>We are so grateful for you and we look forward to seeing you in 2027!</p>
+  </div>
+</div>
+
 <!-- HEADER -->
 <header class="site-header">
   <div class="container header-inner">
@@ -228,6 +247,35 @@
       toggle.setAttribute("aria-label", "Open navigation menu");
     });
   });
+
+    // Holiday pop-up
+  (function () {
+    const popup = document.getElementById("holiday-popup");
+    const closeBtn = document.getElementById("popup-close");
+    const endDate = new Date(2027, 0, 2); // stops showing on Jan 2, 2027
+
+    let seen = false;
+    try { seen = sessionStorage.getItem("holidayPopupSeen") === "yes"; } catch (e) {}
+    if (new Date() >= endDate || seen) return;
+
+    function closePopup() {
+      popup.hidden = true;
+      document.body.classList.remove("popup-open");
+      try { sessionStorage.setItem("holidayPopupSeen", "yes"); } catch (e) {}
+    }
+
+    closeBtn.addEventListener("click", closePopup);
+    popup.addEventListener("click", (e) => {
+      if (e.target === popup) closePopup(); // tap outside the box
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !popup.hidden) closePopup();
+    });
+
+    popup.hidden = false;
+    document.body.classList.add("popup-open");
+    closeBtn.focus();
+  })();
 </script>
 
 </body>
